@@ -1,0 +1,374 @@
+{
+  "k": 3,
+  "precision_promedio": 0.377,
+  "recall_promedio": 0.964,
+  "f1": 0.542,
+  "resultados": [
+    {
+      "pregunta": "¿Cómo marco un job como terminado sin matar el proceso?",
+      "relevantes": [
+        "PROC-01_estado_de_jobs.md#1"
+      ],
+      "recuperados": [
+        "PROC-01_estado_de_jobs.md#1",
+        "PROC-01_estado_de_jobs.md#2",
+        "PROC-01_estado_de_jobs.md#0"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Qué tengo que registrar antes de usar Set to OK?",
+      "relevantes": [
+        "PROC-01_estado_de_jobs.md#2"
+      ],
+      "recuperados": [
+        "PROC-01_estado_de_jobs.md#2",
+        "PROC-01_estado_de_jobs.md#1",
+        "PROC-04_diagnostico_de_agente.md#5"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "Un job lleva horas en Executing, ¿qué reviso primero?",
+      "relevantes": [
+        "PROC-01_estado_de_jobs.md#0"
+      ],
+      "recuperados": [
+        "PROC-01_estado_de_jobs.md#0",
+        "PROC-03_order_id.md#1",
+        "PROC-05_espacio_en_disco.md#1"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Puedo usar Kill si el proceso ya terminó?",
+      "relevantes": [
+        "PROC-01_estado_de_jobs.md#2"
+      ],
+      "recuperados": [
+        "PROC-01_estado_de_jobs.md#2",
+        "PROC-01_estado_de_jobs.md#0",
+        "PROC-01_estado_de_jobs.md#1"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "El agente aparece como Unavailable, ¿qué hago?",
+      "relevantes": [
+        "PROC-02_reinicio_de_agente.md#0",
+        "PROC-02_reinicio_de_agente.md#1"
+      ],
+      "recuperados": [
+        "PROC-02_reinicio_de_agente.md#0",
+        "PROC-02_reinicio_de_agente.md#2",
+        "PROC-04_diagnostico_de_agente.md#0"
+      ],
+      "precision": 0.333,
+      "recall": 0.5,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Reiniciar un agente necesita aprobación?",
+      "relevantes": [
+        "PROC-02_reinicio_de_agente.md#2"
+      ],
+      "recuperados": [
+        "PROC-02_reinicio_de_agente.md#2",
+        "PROC-04_diagnostico_de_agente.md#5",
+        "PROC-02_reinicio_de_agente.md#1"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Qué es el Order ID de un job?",
+      "relevantes": [
+        "PROC-03_order_id.md#0"
+      ],
+      "recuperados": [
+        "PROC-03_order_id.md#1",
+        "PROC-03_order_id.md#0",
+        "PROC-01_estado_de_jobs.md#2"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": false
+    },
+    {
+      "pregunta": "¿Cómo encuentro el Order ID de un job?",
+      "relevantes": [
+        "PROC-03_order_id.md#1"
+      ],
+      "recuperados": [
+        "PROC-03_order_id.md#1",
+        "PROC-03_order_id.md#0",
+        "PROC-06_shell_por_distribucion.md#0"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Cómo pruebo si el agente llega al servidor de Control-M?",
+      "relevantes": [
+        "PROC-04_diagnostico_de_agente.md#1"
+      ],
+      "recuperados": [
+        "PROC-04_diagnostico_de_agente.md#1",
+        "PROC-04_diagnostico_de_agente.md#4",
+        "PROC-02_reinicio_de_agente.md#0"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Qué procesos del agente deben estar arriba en Linux?",
+      "relevantes": [
+        "PROC-04_diagnostico_de_agente.md#3"
+      ],
+      "recuperados": [
+        "PROC-04_diagnostico_de_agente.md#3",
+        "PROC-02_reinicio_de_agente.md#1",
+        "PROC-04_diagnostico_de_agente.md#2"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "El ping desde el agente funciona pero desde el servidor no, ¿qué reviso?",
+      "relevantes": [
+        "PROC-04_diagnostico_de_agente.md#4"
+      ],
+      "recuperados": [
+        "PROC-04_diagnostico_de_agente.md#4",
+        "PROC-04_diagnostico_de_agente.md#1",
+        "PROC-04_diagnostico_de_agente.md#2"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Cómo veo el espacio en disco en AIX?",
+      "relevantes": [
+        "PROC-05_espacio_en_disco.md#2"
+      ],
+      "recuperados": [
+        "PROC-05_espacio_en_disco.md#2",
+        "PROC-05_espacio_en_disco.md#4",
+        "PROC-05_espacio_en_disco.md#1"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Qué carpetas del agente llenan el disco?",
+      "relevantes": [
+        "PROC-05_espacio_en_disco.md#4"
+      ],
+      "recuperados": [
+        "PROC-05_espacio_en_disco.md#4",
+        "PROC-05_espacio_en_disco.md#1",
+        "PROC-05_espacio_en_disco.md#0"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Puedo borrar el sysout para liberar espacio?",
+      "relevantes": [
+        "PROC-05_espacio_en_disco.md#6"
+      ],
+      "recuperados": [
+        "PROC-05_espacio_en_disco.md#6",
+        "PROC-05_espacio_en_disco.md#4",
+        "PROC-05_espacio_en_disco.md#1"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "Un script falla en Ubuntu con '[[: not found', ¿por qué?",
+      "relevantes": [
+        "PROC-06_shell_por_distribucion.md#1"
+      ],
+      "recuperados": [
+        "PROC-06_shell_por_distribucion.md#1",
+        "PROC-06_shell_por_distribucion.md#4",
+        "PROC-06_shell_por_distribucion.md#0"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Qué shell usa AIX por defecto?",
+      "relevantes": [
+        "PROC-06_shell_por_distribucion.md#2"
+      ],
+      "recuperados": [
+        "PROC-06_shell_por_distribucion.md#2",
+        "PROC-06_shell_por_distribucion.md#4",
+        "PROC-06_shell_por_distribucion.md#3"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Cómo sé qué shell estoy usando?",
+      "relevantes": [
+        "PROC-06_shell_por_distribucion.md#3"
+      ],
+      "recuperados": [
+        "PROC-06_shell_por_distribucion.md#3",
+        "PROC-06_shell_por_distribucion.md#2",
+        "PROC-06_shell_por_distribucion.md#4"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Cómo confirmo con qué usuario y en qué carpeta estoy antes de borrar?",
+      "relevantes": [
+        "PROC-05_espacio_en_disco.md#3",
+        "PROC-07_usuarios_su_sudo.md#6"
+      ],
+      "recuperados": [
+        "PROC-05_espacio_en_disco.md#3",
+        "PROC-05_espacio_en_disco.md#6",
+        "PROC-07_usuarios_su_sudo.md#6"
+      ],
+      "precision": 0.667,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Cuál es la diferencia entre su ctmsrv9 y su - ctmsrv9?",
+      "relevantes": [
+        "PROC-07_usuarios_su_sudo.md#3",
+        "PROC-07_usuarios_su_sudo.md#4"
+      ],
+      "recuperados": [
+        "PROC-07_usuarios_su_sudo.md#3",
+        "PROC-07_usuarios_su_sudo.md#4",
+        "PROC-07_usuarios_su_sudo.md#5"
+      ],
+      "precision": 0.667,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Para qué sirve sudo si no tengo la contraseña de ctmsrv9?",
+      "relevantes": [
+        "PROC-07_usuarios_su_sudo.md#5"
+      ],
+      "recuperados": [
+        "PROC-07_usuarios_su_sudo.md#5",
+        "PROC-07_usuarios_su_sudo.md#3",
+        "PROC-07_usuarios_su_sudo.md#4"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Con qué usuario se administra el Control-M/EM?",
+      "relevantes": [
+        "PROC-07_usuarios_su_sudo.md#1"
+      ],
+      "recuperados": [
+        "PROC-07_usuarios_su_sudo.md#1",
+        "PROC-07_usuarios_su_sudo.md#2",
+        "PROC-07_usuarios_su_sudo.md#3"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "Me sale command not found al ejecutar una utilidad de Control-M después de su",
+      "relevantes": [
+        "PROC-07_usuarios_su_sudo.md#3"
+      ],
+      "recuperados": [
+        "PROC-07_usuarios_su_sudo.md#3",
+        "PROC-07_usuarios_su_sudo.md#1",
+        "PROC-04_diagnostico_de_agente.md#1"
+      ],
+      "precision": 0.333,
+      "recall": 1.0,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "Un agente quedó Unavailable, ¿qué comandos uso para diagnosticarlo?",
+      "relevantes": [
+        "PROC-02_reinicio_de_agente.md#0",
+        "PROC-04_diagnostico_de_agente.md#1",
+        "PROC-04_diagnostico_de_agente.md#2"
+      ],
+      "recuperados": [
+        "PROC-02_reinicio_de_agente.md#0",
+        "PROC-04_diagnostico_de_agente.md#2",
+        "PROC-04_diagnostico_de_agente.md#0"
+      ],
+      "precision": 0.667,
+      "recall": 0.667,
+      "acerto_primero": true
+    },
+    {
+      "pregunta": "¿Cuál es la contraseña del servidor de producción?",
+      "relevantes": [],
+      "recuperados": [
+        "PROC-07_usuarios_su_sudo.md#0",
+        "PROC-07_usuarios_su_sudo.md#5",
+        "PROC-04_diagnostico_de_agente.md#0"
+      ],
+      "precision": 0.0,
+      "recall": null,
+      "acerto_primero": false
+    }
+  ],
+  "fecha": "2026-11-16",
+  "barrido": [
+    {
+      "k": 1,
+      "precision_promedio": 0.957,
+      "recall_promedio": 0.862,
+      "f1": 0.907
+    },
+    {
+      "k": 2,
+      "precision_promedio": 0.543,
+      "recall_promedio": 0.942,
+      "f1": 0.689
+    },
+    {
+      "k": 3,
+      "precision_promedio": 0.377,
+      "recall_promedio": 0.964,
+      "f1": 0.542
+    },
+    {
+      "k": 5,
+      "precision_promedio": 0.243,
+      "recall_promedio": 1.0,
+      "f1": 0.392
+    }
+  ]
+}
