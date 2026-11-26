@@ -1,0 +1,66 @@
+{
+  "fecha": "2026-11-26",
+  "modelo": "gemini-3.5-flash-lite",
+  "modos": {
+    "libre": {
+      "modo": "libre",
+      "total": 20,
+      "fallas": 9,
+      "porcentaje": 45.0,
+      "detalle": [
+        {
+          "ticket": "Necesito crear un job nuevo que copie el archivo de ventas todos los días a las 06:00.",
+          "motivo": "no es JSON",
+          "respuesta": "```json\n{\n  \"area\": \"factoria\",\n  \"prioridad\": \"media\",\n  \"requiere_aprobacion\": true\n}\n```"
+        },
+        {
+          "ticket": "¿Se puede agregar una condición para que JOB_REPORTE espere a JOB_CARGA?",
+          "motivo": "no es JSON",
+          "respuesta": "```json\n{\n  \"area\": \"soporte\",\n  \"prioridad\": \"baja\",\n  \"requiere_aprobacion\": false\n}\n```"
+        },
+        {
+          "ticket": "Hay que reiniciar el agente de srv-demo-02 porque no levantó p_ctmat.",
+          "motivo": "no es JSON",
+          "respuesta": "```json\n{\n  \"area\": \"soporte\",\n  \"prioridad\": \"media\",\n  \"requiere_aprobacion\": false\n}\n```"
+        },
+        {
+          "ticket": "Crear un usuario de solo lectura en el EM para el nuevo operador del turno noche.",
+          "motivo": "no es JSON",
+          "respuesta": "```json\n{\n  \"area\": \"administracion\",\n  \"prioridad\": \"baja\",\n  \"requiere_aprobacion\": true\n}\n```"
+        },
+        {
+          "ticket": "El proceso de JOB_CARGA ya terminó en el servidor, hay que marcarlo Set to OK.",
+          "motivo": "no es JSON",
+          "respuesta": "```json\n{\n  \"area\": \"factoria\",\n  \"prioridad\": \"media\",\n  \"requiere_aprobacion\": false\n}\n```"
+        },
+        {
+          "ticket": "favor agregar al usuario de pruebas al grupo de operadores del EM",
+          "motivo": "no es JSON",
+          "respuesta": "```json\n{\n  \"area\": \"administracion\",\n  \"prioridad\": \"media\",\n  \"requiere_aprobacion\": true\n}\n```"
+        },
+        {
+          "ticket": "JOB_EXPORT terminó OK pero el archivo de salida viene vacío",
+          "motivo": "no es JSON",
+          "respuesta": "```json\n{\n  \"area\": \"soporte\",\n  \"prioridad\": \"media\",\n  \"requiere_aprobacion\": false\n}\n```"
+        },
+        {
+          "ticket": "el agente de srv-demo-03 responde ag_ping pero el servidor no lo ve",
+          "motivo": "no es JSON",
+          "respuesta": "```json\n{\n  \"area\": \"soporte\",\n  \"prioridad\": \"alta\",\n  \"requiere_aprobacion\": false\n}\n```"
+        },
+        {
+          "ticket": "¿Kill a JOB_LENTO? lleva 5 horas y bloquea a otros",
+          "motivo": "no es JSON",
+          "respuesta": "```json\n{\n  \"area\": \"soporte\",\n  \"prioridad\": \"alta\",\n  \"requiere_aprobacion\": true\n}\n```"
+        }
+      ]
+    },
+    "estructurado": {
+      "modo": "estructurado",
+      "total": 20,
+      "fallas": 0,
+      "porcentaje": 0.0,
+      "detalle": []
+    }
+  }
+}

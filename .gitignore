@@ -21,3 +21,7 @@ Thumbs.db
 *.log
 
 postman/
+
+**/notas/
+vectorstore/
+chroma_db/
