@@ -6,3 +6,9 @@ cprint
 pytest
 langchain
 langchain-google-genai
+langchain-core
+langchain-chroma
+langchain-text-splitters
+langgraph
+python-dotenv
+pytest

@@ -25,3 +25,5 @@ postman/
 **/notas/
 vectorstore/
 chroma_db/
+vectorstore_simulado/
+logs/
