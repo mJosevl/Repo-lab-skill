@@ -270,4 +270,6 @@ El entorno virtual no está activo o faltan dependencias. Actívalo (paso 2) y e
 | Fecha | Entorno | Resultado |
 |---|---|---|
 | 2026-12-01 | Entorno virtual nuevo, Python 3.13, solo `requirements.txt` | Instalación sin errores; 10 pruebas aprobadas; `servicio_rag.py --simulado` y `supervision.py` terminan sin errores |
-| _(completar)_ | Clonado desde GitHub, con API real | |
+|  Clonado desde GitHub, con API real | |
+| 2026-12-01 | Windows, Python 3.13.5, Gemini real | Índice creado (34 fragmentos); respuestas con fuentes citadas; 324 tokens de entrada y 59 de salida, US$ 0,00024 |
+| 2026-12-02 | Clon desde GitHub en GitHub Codespaces (Linux, Python 3.14.2), entorno nuevo, Gemini real | Instalación sin errores; 10 pruebas aprobadas; índice creado en la primera corrida; respuesta citada (324 + 33 tokens, US$ 0,00018); supervisión aprueba, rechaza y bloquea doble aprobación |
