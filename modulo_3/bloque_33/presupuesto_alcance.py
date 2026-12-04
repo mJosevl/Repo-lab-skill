@@ -35,8 +35,8 @@ funcionalidades = [
     {"id": "RF-08", "horas": 10, "capa": "otra",
      "nombre": "Leer un Control-M real con Automation API",
      "tipo": "deseable", "novedad": True, "sistema_real": True},
-    {"id": "RF-09", "horas": 12, "capa": "otra",
-     "nombre": "Interfaz web con historial",
+    {"id": "RF-09", "horas": 2, "capa": "otra",
+     "nombre": "Interfaz web mínima que llama a la API (Bloque 38)",
      "tipo": "deseable", "novedad": True, "sistema_real": False},
 ]
 
