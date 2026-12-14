@@ -1,0 +1,88 @@
+"""Capa HTTP de nexo_desk: cada endpoint llama a una sola función de logica.py."""
+from typing import Annotated
+
+from fastapi import FastAPI, HTTPException, Path
+from fastapi.responses import JSONResponse
+
+from servicio import config, logica, respaldo
+from servicio.errores import registrar
+from servicio.esquemas import Consulta, ErrorRespuesta, Procedimiento, Respuesta, Salud
+
+app = FastAPI(
+    title="nexo_desk",
+    version="0.4.0",
+    description=(
+        "Asistente para el operador junior de Control-M: responde con pasos "
+        "numerados y la fuente de cada uno. No ejecuta nada; solo guía. "
+        "Todos los errores usan el formato {codigo, mensaje, campos}."
+    ),
+)
+registrar(app)
+
+ERROR_404 = {404: {"model": ErrorRespuesta, "description": "El procedimiento no existe."}}
+ERROR_422 = {422: {"model": ErrorRespuesta, "description": "Entrada inválida."}}
+ERROR_503 = {503: {"model": ErrorRespuesta, "description": "El modelo no responde."}}
+
+
+@app.get(
+    "/salud",
+    response_model=Salud,
+    response_model_exclude_none=True,
+    tags=["sistema"],
+    summary="Comprobar el servicio",
+    responses={503: {"model": Salud, "description": "No hay modelo que atienda."}},
+)
+def salud():
+    """Dice si el servicio está arriba, qué modelo atiende y si hay clave (sin mostrarla).
+
+    Si se pidió el modelo real, no está y no se permitió el respaldo, responde
+    503: el control de salud de Docker marca el contenedor como no sano.
+    """
+    datos = {
+        "entorno": config.entorno(),
+        "modelo": "configurado" if config.modelo_configurado() else "sin clave",
+    }
+    try:
+        activo = respaldo.elegir_modelo().nombre
+    except respaldo.ModeloNoListo as error:
+        datos |= {"estado": "error", "modelo_activo": "ninguno", "motivo": error.motivo}
+        return JSONResponse(datos, status_code=503)
+    return Salud(estado="ok", modelo_activo=activo, **datos)
+
+
+@app.post(
+    "/consultas",
+    response_model=Respuesta,
+    tags=["consultas"],
+    summary="Consultar los procedimientos",
+    responses={**ERROR_422, **ERROR_503},
+)
+def consultar(consulta: Consulta):
+    """Devuelve los pasos a seguir y los fragmentos de procedimiento que los respaldan.
+
+    Si no hay un procedimiento para la pregunta, responde "No tengo ese
+    procedimiento" y la lista de fuentes va vacía.
+    """
+    texto, fuentes = logica.responder(consulta.pregunta)
+    return Respuesta(respuesta=texto, fuentes=fuentes)
+
+
+@app.get(
+    "/procedimientos/{proc_id}",
+    response_model=Procedimiento,
+    tags=["procedimientos"],
+    summary="Ver un procedimiento del corpus",
+    responses={**ERROR_404, **ERROR_422},
+)
+def ver_procedimiento(
+    proc_id: Annotated[
+        str,
+        Path(pattern=r"^PROC-\d{2}$", description="Identificador con formato PROC-00.",
+             examples=["PROC-10"]),
+    ],
+):
+    """Devuelve el título y el archivo del procedimiento indicado."""
+    datos = logica.procedimiento(proc_id)
+    if datos is None:
+        raise HTTPException(404, f"No existe el procedimiento {proc_id}.")
+    return Procedimiento(**datos)

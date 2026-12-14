@@ -1,0 +1,33 @@
+name: nexo-desk
+
+services:
+  api:
+    build: .
+    image: nexo-desk/api:0.4
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ENTORNO: ${ENTORNO:-desarrollo}
+      # Bloque 41: quién atiende. simulado (por omisión) o real (Gemini).
+      MODELO: ${MODELO:-simulado}
+      # 1 permite que el respaldo reemplace al real si no está. Por omisión 0: falla a la vista.
+      PERMITIR_RESPALDO: ${PERMITIR_RESPALDO:-0}
+    ports:
+      - "8000:8000"
+    volumes:
+      - indice:/app/servicio/vectorstore
+      - logs:/app/servicio/logs
+
+  interfaz:
+    build: ./interfaz
+    image: nexo-desk/interfaz:0.1
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  indice:
+  logs:

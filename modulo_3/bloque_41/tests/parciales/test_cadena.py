@@ -1,0 +1,32 @@
+"""Pruebas de par (nivel 2) y de cadena (nivel 3), con un modelo espía."""
+from servicio.cadena import construir_prompt, ejecutar, filtrar, recuperar
+
+MICROSERVICIOS = "Se cayeron los microservicios del Control-M/Server, ¿qué hago?"
+
+
+class ModeloEspia:
+    """Guarda el prompt que recibe y devuelve una respuesta fija."""
+
+    def __init__(self):
+        self.prompts = []
+
+    def generar(self, prompt):
+        self.prompts.append(prompt)
+        return "1. respuesta fija"
+
+
+def test_recuperar_y_construir_prompt_se_entienden():
+    prompt = construir_prompt(MICROSERVICIOS, filtrar(recuperar(MICROSERVICIOS)))
+    assert "shut_ca" in prompt
+
+
+def test_el_modelo_recibe_el_contexto_recuperado():
+    espia = ModeloEspia()
+    ejecutar(MICROSERVICIOS, modelo=espia)
+    assert "shut_ca" in espia.prompts[0]
+
+
+def test_cadena_completa_con_el_modelo_simulado():
+    texto, fuentes = ejecutar(MICROSERVICIOS)
+    assert "shut_ca" in texto and "Avisa a tu supervisor" in texto
+    assert fuentes and all(f.startswith("PROC-10") for f in fuentes)
