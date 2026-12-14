@@ -1,0 +1,31 @@
+name: nexo-desk
+
+services:
+  api:
+    build: .
+    image: nexo-desk/api:0.3
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ENTORNO: ${ENTORNO:-desarrollo}
+      # Bloque 40: ejecución con datos simulados (repetible). NEXO_SIN_MODELO=0 para usar Gemini.
+      NEXO_SIN_MODELO: ${NEXO_SIN_MODELO:-1}
+    ports:
+      - "8000:8000"
+    volumes:
+      - indice:/app/servicio/vectorstore
+      - logs:/app/servicio/logs
+
+  interfaz:
+    build: ./interfaz
+    image: nexo-desk/interfaz:0.1
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  indice:
+  logs:
