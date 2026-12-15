@@ -1,0 +1,35 @@
+﻿PASA  README-1 secciones -> 10 secciones presentes
+PASA  README-2 variables -> 6 variables, todas documentadas
+PASA  README-3 comandos -> 18 comandos apuntan a archivos que existen
+PASA  README-4 rutas -> 34 rutas citadas, todas existen
+PASA  README-5 puertos -> puertos del README: 8000, 8080
+PASA  README-6 secretos -> ninguna clave ni valor de secreto
+PASA  README-7 version de Python -> el README y la imagen coinciden:
+      Python 3.13
+PASA  README-8 pruebas -> el comando de pruebas del README termina
+      bien
+
+8 de 8 comprobaciones cumplidas
+Descripción           3
+Instalación           3
+Problemas frecuentes  3
+Configuración         2
+Cómo arrancar         1
+Cómo comprobar        1
+Decisiones            1
+Estructura            1
+Limitaciones          1
+Requisitos            1
+
+17 fricciones en 10 secciones
+README.md tiene las 10 secciones del diario
+PASA  FRIO-1 clon limpio -> 107 archivos de modulo_3/bloque_44/ llegan
+      desde git
+PASA  FRIO-2 instalacion -> 2 comandos del README terminaron bien
+PASA  FRIO-3 pruebas -> 164 passed, 3 skipped, 1 warning in 3.01s
+PASA  FRIO-4 arranque -> /salud responde {'estado': 'ok', 'entorno':
+      'desarrollo', 'modelo': 'sin clave', 'modelo_activo':
+      'simulado'}
+PASA  FRIO-5 consulta -> cita ['PROC-10']
+
+5 de 5 pasos cumplidos
