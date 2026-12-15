@@ -80,8 +80,8 @@ def test_cada_punto_lleva_al_procedimiento_que_corresponde(punto):
 def test_ca04_estado_ok_todo_ok_e_informe_guardado_con_fecha(informes_temporales):
     informe = revision.revisar("estado_ok", cadena.ejecutar, hoy=HOY)
     assert {p["resultado"] for p in informe["puntos"]} == {"OK"}
-    assert informe["informe"] == "informes/revision_2026-12-14.json"
-    guardado = json.loads((informes_temporales / "revision_2026-12-14.json").read_text(encoding="utf-8"))
+    assert informe["informe"] == "servicio/informes/revision_2026-12-14_083000_estado_ok.json"   # T-07, T-12
+    guardado = json.loads((informes_temporales / "revision_2026-12-14_083000_estado_ok.json").read_text(encoding="utf-8"))
     assert guardado["estado"] == "estado_ok" and guardado["resumen"] == {"ok": 5, "alerta": 0}
 
 
@@ -109,3 +109,13 @@ def test_la_zona_horaria_se_puede_cambiar(monkeypatch):
     monkeypatch.setenv("ZONA_HORARIA", "UTC")
     utc = datetime.datetime(2026, 12, 15, 0, 6, tzinfo=datetime.timezone.utc)
     assert revision.ahora_local(utc).strftime("%Y-%m-%d") == "2026-12-15"
+
+
+# ---- Bloque 45: hallazgo T-12 de la prueba de transferencia ----
+def test_dos_revisiones_el_mismo_dia_no_se_pisan(informes_temporales):
+    primera = revision.revisar("estado_ok", cadena.ejecutar, hoy=HOY)
+    segunda = revision.revisar("estado_disco_lleno", cadena.ejecutar, hoy=HOY)
+    otra_hora = revision.revisar("estado_ok", cadena.ejecutar, hoy=HOY.replace(hour=15))
+    nombres = {primera["informe"], segunda["informe"], otra_hora["informe"]}
+    assert len(nombres) == 3
+    assert len(list(informes_temporales.glob("revision_*.json"))) == 3

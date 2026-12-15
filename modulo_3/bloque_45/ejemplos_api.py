@@ -77,5 +77,5 @@ REVISION_CAMPOS = {
     "resumen": "Cuantos puntos de control quedaron OK y cuantos en ALERTA.",
     "puntos": "Un elemento por punto de control: punto, resultado (OK o ALERTA) y detalle.",
     "procedimiento": "Solo en ALERTA: los pasos para el operador y las fuentes que los respaldan.",
-    "informe": "Archivo donde quedo guardada la revision, dentro del contenedor.",
+    "informe": "Archivo donde quedo guardada la revision, desde la carpeta del proyecto: sin Docker, en servicio/informes; con Docker, en el volumen informes.",
 }

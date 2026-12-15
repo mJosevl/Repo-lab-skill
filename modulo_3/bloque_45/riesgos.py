@@ -169,7 +169,7 @@ RIESGOS = [
         "evidencia": ["matriz:MP-14"],
         "estado": "aceptada",
         "residual": {"probabilidad": 3, "impacto": 3},
-        "limites": ["MP-14"],
+        "limites": ["MP-14", "T-06", "T-11"],
         "nota": "Distinguir el tema exige otra tecnica de recuperacion (por significado); "
         "no cabe en esta version",
         "supervision": "Cada pregunta del junior que cite un PROC que no corresponde se "
@@ -191,9 +191,10 @@ RIESGOS = [
         ],
         "estado": "parcial",
         "residual": {"probabilidad": 2, "impacto": 5},
-        "limites": ["H-05"],
+        "limites": ["H-05", "T-18"],
         "nota": "Con Gemini el aviso depende del prompt, y una respuesta que diga que no "
-        "hace falta avisar escapa a las reglas (H-05)",
+        "hace falta avisar escapa a las reglas (H-05). Con varias alertas, la revision "
+        "no dice cual manda (T-18, LIM-05)",
         "supervision": "El supervisor revisa cada viernes los tickets con shut_ o start_ "
         "y confirma que hubo aviso previo",
     },

@@ -38,7 +38,7 @@ Diagrama: docs/diagrama_arquitectura.png
 - CA-01 (RF-01): Al enviar la pregunta "¿Cómo reviso el estado del Configuration Agent?" al endpoint de consulta, la respuesta es un JSON con los campos "respuesta" y "fuentes".
 - CA-02 (RF-02): Ante la pregunta "Se cayeron los microservicios del Control-M/Server, ¿qué hago?", la lista "fuentes" contiene "PROC-10" y la respuesta menciona "shut_ca".
 - CA-03 (RF-02): Ante la pregunta "¿Cómo configuro una impresora en Windows?", que el corpus no cubre, la respuesta dice "No tengo ese procedimiento" y "fuentes" va vacía.
-- CA-04 (RF-03): Al ejecutar la revisión diaria sobre el estado simulado "estado_ok.json", el informe marca todos los puntos como "OK" y queda guardado como "informes/revision_AAAA-MM-DD.json" con la fecha del día.
+- CA-04 (RF-03): Al ejecutar la revisión diaria sobre el estado simulado "estado_ok.json", el informe marca todos los puntos como "OK" y queda guardado como "servicio/informes/revision_AAAA-MM-DD_HHMMSS_estado_ok.json", con la fecha, la hora y el ambiente (desde el bloque 45, para que dos revisiones del mismo día no se pisen).
 - CA-05 (RF-03): Al ejecutar la revisión diaria sobre el estado simulado "estado_ca_caido.json", el punto "configuration_agent" aparece como "ALERTA".
 - CA-06 (RF-04): En el informe de CA-05, la alerta de "configuration_agent" incluye un procedimiento cuya fuente contiene "PROC-10".
 - CA-07 (RF-05): Para la pregunta de CA-02, la respuesta tiene al menos 3 pasos numerados ("1.", "2.", "3.") e incluye el texto "avisa a tu supervisor".

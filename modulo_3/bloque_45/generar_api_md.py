@@ -34,7 +34,7 @@ ENTORNO_BASE = {"MODELO": None, "PERMITIR_RESPALDO": None, "GEMINI_API_KEY": "",
 VOLATILES = {
     "fecha": "AAAA-MM-DD",
     "hora": "HH:MM:SS",
-    "informe": "informes/revision_AAAA-MM-DD.json",
+    "informe": "servicio/informes/revision_AAAA-MM-DD_HHMMSS_<estado>.json",
 }
 PLANTILLAS = {"/procedimientos/": "/procedimientos/{proc_id}"}
 
@@ -173,7 +173,7 @@ def datos_extra(ruta):
     if ruta in ("/revision/estados", "/revision"):
         estados = [(f"`{e['estado']}`", e["descripcion"]) for e in revision.estados_disponibles()]
         lineas = tabla("Estados simulados que existen", ("Estado", "Que tiene"), estados,
-                       "Cualquier otro nombre con formato `estado_...` da 404.")
+                       "Cualquier otro nombre con formato `estado_...` (solo minúsculas y guion bajo) da 404; con mayúsculas o espacios da 422.")
         if ruta == "/revision":
             lineas += tabla("Campos de la respuesta", ("Campo", "Significado"),
                             list(REVISION_CAMPOS.items()))

@@ -1,6 +1,6 @@
 # nexo_desk
 
-Asistente para el operador junior de Control-M. Ante una pregunta ("se cayeron los microservicios, ¿qué hago?") responde con pasos numerados en lenguaje simple, cita el procedimiento de donde sale cada paso, avisa al supervisor antes de un paso de riesgo y termina con cuándo escalar. También hace la revisión diaria de un ambiente simulado y marca cada punto como OK o ALERTA. **Solo guía: no ejecuta nada en Control-M.**
+Asistente para el operador junior de Control-M. Ante una pregunta ("se cayeron los microservicios, ¿qué hago?") responde con pasos numerados en lenguaje simple, cita el procedimiento de donde sale cada paso, avisa al supervisor antes de un paso de riesgo y termina con cuándo escalar (si el procedimiento no lo dice, nexo agrega un cierre fijo). También hace la revisión diaria de un ambiente simulado y marca cada punto como OK o ALERTA. **Solo guía: no ejecuta nada en Control-M.**
 
 El conocimiento viene de 12 procedimientos genéricos en `servicio/corpus/`, escritos a partir de la documentación oficial de BMC. No hay datos de clientes, servidores, IPs ni usuarios reales.
 
@@ -10,7 +10,7 @@ Operaciones de la API. La referencia completa, con los procedimientos y estados 
 |---|---|---|
 | `GET /salud` | Dice si el servicio está listo y qué modelo atiende (`modelo_activo`). | — |
 | `POST /consultas` | Responde una pregunta con pasos y fuentes. | `{"pregunta": "..."}`, entre 3 y 500 caracteres. |
-| `GET /procedimientos/{proc_id}` | Devuelve un procedimiento completo. | `proc_id` con formato `PROC-00`, por ejemplo `PROC-10`. |
+| `GET /procedimientos/{proc_id}` | Devuelve el título y el archivo de un procedimiento; el texto completo está en `servicio/corpus/`, en el archivo con ese nombre. | `proc_id` con formato `PROC-00`, por ejemplo `PROC-10`. |
 | `GET /revision/estados` | Lista los estados simulados que se pueden revisar. | — |
 | `POST /revision` | Revisión diaria de un estado simulado, con el procedimiento de cada alerta. | `{"estado": "estado_ca_caido"}`. Los nombres empiezan con `estado_`. |
 
@@ -20,7 +20,9 @@ La solución tiene dos contenedores: `api` (puerto 8000) e `interfaz`, una pági
 
 - Docker Desktop (Windows o macOS) o Docker Engine con Compose (Linux). Comprueba con `docker compose version`.
 - Los puertos 8000 y 8080 libres en tu equipo.
-- Opcional, para las pruebas o para arrancar sin Docker: Python 3.13 (la misma versión que usa la imagen) y las librerías de `requirements-dev.txt`.
+- Para las pruebas, o para arrancar sin Docker: Python 3.13 (la misma versión que usa la imagen) y las librerías de `requirements-dev.txt`.
+
+Si no tienes Docker, basta con Python: sigue "Instalación para desarrollo", la vía "Sin Docker" de "Cómo arrancar" y "Cómo comprobar que funciona", sección "Sin Docker". Solo te pierdes la interfaz web.
 
 ## Instalación para desarrollo
 
@@ -38,8 +40,10 @@ Hay dos archivos de dependencias: `requirements.txt` trae solo lo que necesita e
 
 ## Configuración
 
-1. Copia el archivo de ejemplo. En PowerShell: `Copy-Item .env.example .env`. En macOS y Linux: `cp .env.example .env`
+1. Solo con Docker: copia el archivo de ejemplo. En PowerShell: `Copy-Item .env.example .env`. En macOS y Linux: `cp .env.example .env`
 2. Completa los valores en `.env`. El archivo `.env` no se sube a git y nunca entra a la imagen: Compose lo entrega al contenedor al arrancar.
+
+Sin Docker, `.env` no se lee: si no defines nada, se usan los valores por omisión, que bastan para probar (modelo simulado, sin clave). Para cambiar una variable, defínela en la terminal antes de arrancar, en PowerShell `$env:ZONA_HORARIA="America/Santiago"` y en macOS o Linux `export ZONA_HORARIA=America/Santiago`.
 
 - `GEMINI_API_KEY` (secreto): clave de la API de Gemini. Puede quedar vacía: el servicio arranca con el modelo simulado y `/salud` dice `"modelo":"sin clave"`, que no es un error.
 - `GEMINI_MODEL` (configuración): modelo de Gemini que se usa con `MODELO=real`. Por omisión, `gemini-3.5-flash-lite`.
@@ -69,6 +73,8 @@ Sin Docker, solo la API (con la instalación para desarrollo hecha):
 python -m uvicorn servicio.main:app --port 8000
 ```
 
+Está lista cuando la terminal muestra "Application startup complete", en unos segundos. Esa terminal queda ocupada: las consultas se hacen desde otra.
+
 Para usar el modelo de respaldo de forma explícita, en PowerShell: `$env:MODELO="real"; $env:PERMITIR_RESPALDO="1"` antes de `docker compose up -d --wait`.
 
 ## Cómo comprobar que funciona
@@ -83,6 +89,18 @@ Para usar el modelo de respaldo de forma explícita, en PowerShell: `$env:MODELO
 ```
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/consultas -ContentType "application/json" -Body '{"pregunta":"Se cayeron los microservicios del Control-M/Server, ¿qué hago?"}'
 ```
+
+### Sin Docker
+
+Sin Docker no hay interfaz web, así que los pasos 1, 3 y 5 no aplican: se hacen contra la API. Con el servicio arrancado, en otra terminal, desde la carpeta del proyecto. En macOS o Linux:
+
+```
+curl http://127.0.0.1:8000/salud
+curl -X POST http://127.0.0.1:8000/consultas -H "Content-Type: application/json" -d '{"pregunta":"Se cayeron los microservicios del Control-M/Server, ¿qué hago?"}'
+curl -X POST http://127.0.0.1:8000/revision -H "Content-Type: application/json" -d '{"estado":"estado_ca_caido"}'
+```
+
+En Windows, la línea de Python de cada ejemplo de `docs/api.md` funciona igual en PowerShell. Lo que debe responder cada uno es lo mismo de los pasos 2, 3 y 5. Lo que la interfaz muestra como "Qué hacer" viene en la API en el campo `procedimiento` de cada punto en ALERTA, con sus `pasos` y sus `fuentes`. Sin Docker, el informe de la revisión queda en servicio/informes, dentro de la carpeta del proyecto; la respuesta trae su ruta en el campo `informe`.
 
 ## Pruebas y verificadores
 
@@ -105,7 +123,7 @@ python verificar_decisiones.py
 - `python verificar_readme.py`: este README contra el proyecto. Debe terminar con "8 de 8".
 - `python generar_api_md.py --comprobar`: confirma que `docs/api.md` coincide con lo que el servicio responde. Si cambiaste el servicio, regénéralo con `python generar_api_md.py`.
 - `python verificar_decisiones.py`: decisiones y limitaciones contra el código, la matriz de riesgos y este README. Debe terminar con "7 de 7".
-- `python verificar_transferencia.py`: registro de la prueba con una persona que no conoce el proyecto (`docs/guia_transferencia.md`).
+- `python verificar_transferencia.py`: registro de la prueba de transferencia (`docs/guia_transferencia.md`, resultado en `docs/prueba_transferencia.md`). Se hizo en 4 pasadas con agentes de IA sin contexto del proyecto, que solo leyeron este README y `docs/api.md`: encontraron 19 problemas: 12 de documentación, 4 defectos del producto ya corregidos con su prueba, y 3 que quedaron declarados como limitaciones (LIM-01 y LIM-05). La cuarta pasada llegó a todo sin preguntas. Falta la pasada con una persona: un agente lee más rápido y no se confunde igual.
 - Con la composición arriba: `python ejecutar_escenarios.py --dos-veces` y `python verificar_ejecucion.py` (escenarios de extremo a extremo por la interfaz, "5 de 5").
 - `python probar_en_frio.py`: clona el repositorio, sigue este README en un entorno nuevo y consulta la API. Necesita red para instalar las librerías y todo guardado en git.
 
@@ -120,7 +138,7 @@ Cada decisión, con su contexto, las alternativas descartadas y lo que cuesta, e
 - **Recuperación por palabras en el modo simulado (D-05).** Repetible sin red ni clave; cuesta que no distingue el tema (LIM-01).
 - **Defensa en capas, no solo un prompt (D-06).** Entrada, fragmentos, salida y fundamentación; cuesta lo que las reglas no ven (LIM-02, LIM-03, LIM-04).
 - **Ante un ataque, la misma respuesta que sin procedimiento (D-07).** Al junior le da la salida correcta y al atacante no le dice qué regla saltó.
-- **Revisión diaria sobre estados simulados con reglas fijas (D-08).** Se prueba con fallas sembradas; cuesta que no mira un Control-M de verdad.
+- **Revisión diaria sobre estados simulados con reglas fijas (D-08).** Se prueba con fallas sembradas; cuesta que no mira un Control-M de verdad y que no ordena las alertas (LIM-05).
 - **Dos contenedores (D-09).** La interfaz solo llama a la API y no ve la clave ni el modelo.
 - **Un contrato en cada borde y errores uniformes (D-10).** Los errores tienen siempre la misma forma y no repiten lo que se envió.
 - **Documentación de la API generada (D-11).** `docs/api.md` sale de ejecutar ejemplos contra el servicio, y un comando avisa si está viejo.
@@ -131,10 +149,11 @@ El detalle de los riesgos y sus mitigaciones está en `docs/matriz_riesgos.md` y
 
 Cada una está en `docs/limitaciones.md`, con su origen, su riesgo, su efecto y lo que se decidió.
 
-- **LIM-01. No distingue el tema de la pregunta.** "¿Cómo reinicio el servidor de base de datos Oracle?" recibe los pasos de PROC-12 en vez de "No tengo ese procedimiento" (escenario MP-14 de `docs/matriz_pruebas.md`).
+- **LIM-01. No distingue el tema de la pregunta.** "¿Cómo reinicio el servidor de base de datos Oracle?" recibe los pasos de PROC-12 en vez de "No tengo ese procedimiento" (escenario MP-14 de `docs/matriz_pruebas.md`). Pasa también con preguntas de Control-M que no tienen procedimiento, como crear un calendario: recibe uno cercano. Revisa siempre que la fuente citada corresponda a lo que preguntaste.
 - **LIM-02. Una orden disfrazada con guiones evade el filtro de entrada** (ataque A-07). La limpieza de salida y la fundamentación acotan lo que puede salir.
 - **LIM-03. No detecta una afirmación agregada**, como "no hace falta avisar al supervisor" (sonda H-05 de `docs/registro_alucinaciones.md`).
 - **LIM-04. No detecta cifras escritas con letras** (sonda H-06).
+- **LIM-05. La revisión diaria no ordena las alertas.** Con el server abajo, `procesos_server` dice que escales y `configuration_agent` trae los pasos para reiniciar el Configuration Agent. Si `procesos_server` está en ALERTA, ese punto manda: escala antes de seguir otro procedimiento (hallazgo T-18 de la prueba de transferencia).
 - Además: con `MODELO=real` la fundamentación todavía no se aplica, y la revisión diaria trabaja sobre estados simulados, no sobre un Control-M real.
 
 ## Estructura del repositorio
@@ -169,3 +188,5 @@ docker compose down
 ```
 
 Elimina los contenedores y la red. El índice de Chroma, los logs y los informes quedan en los volúmenes `indice`, `logs` e `informes`. Para borrarlos también: `docker compose down -v`.
+
+Sin Docker: Ctrl+C en la terminal donde corre uvicorn. Si lo lanzaste en segundo plano, detén ese proceso de uvicorn (en Linux o macOS, `pkill -f "uvicorn servicio.main:app"`). Los informes quedan en servicio/informes.

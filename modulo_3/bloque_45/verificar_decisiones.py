@@ -65,7 +65,7 @@ def declaradas():
     origenes |= {f"matriz_pruebas:{e['id']}" for e in cargar("matriz_pruebas")
                  if e.get("hallazgo", {}).get("clasificacion") == "limitacion"}
     origenes |= {f"transferencia:{o['id']}" for o in transferencia.OBSERVACIONES
-                 if o["causa"] == "producto"}
+                 if o["causa"] == "producto" and o["estado"] == "declarada"}
     return origenes
 
 
@@ -156,8 +156,8 @@ def readme_limitaciones(filas):
 def transferencia_registrada(filas):
     malos = []
     for o in transferencia.OBSERVACIONES:
-        if o["causa"] != "producto":
-            continue
+        if o["causa"] != "producto" or o["estado"] != "declarada":
+            continue                     # lo corregido se verifica en verificar_transferencia
         fila = filas.get(o.get("ref", ""))
         if fila is None:
             malos.append(f"{o['id']}: {o.get('ref')} no existe")
@@ -165,8 +165,9 @@ def transferencia_registrada(filas):
             malos.append(f"{o['ref']} no cita {o['id']}")
     if malos:
         return False, "; ".join(malos)
-    n = sum(o["causa"] == "producto" for o in transferencia.OBSERVACIONES)
-    return True, f"lo que hallo la prueba esta en limitaciones.md ({n} observaciones de producto)"
+    n = sum(o["causa"] == "producto" and o["estado"] == "declarada"
+            for o in transferencia.OBSERVACIONES)
+    return True, f"lo que hallo la prueba esta en limitaciones.md ({n} limitaciones de producto)"
 
 
 def main():

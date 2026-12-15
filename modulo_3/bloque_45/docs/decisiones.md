@@ -64,7 +64,7 @@ Cada decisión dice qué se decidió, por qué, qué se descartó y qué cuesta.
 - **Contexto:** RF-03 y RF-04 piden una revisión diaria con OK o ALERTA y el procedimiento de cada alerta, sin acceso a un ambiente real (D-02).
 - **Decisión:** Cinco puntos de control con reglas fijas sobre estados JSON simulados; el procedimiento de cada alerta se pide a la misma cadena de las consultas; el informe se guarda con la fecha de la zona del operador (ZONA_HORARIA).
 - **Alternativas descartadas:** Que el modelo decida si cada punto está bien: no es repetible y puede alucinar un OK. Leer la salida real de shctm o ctm_agstat: exige conexión al servidor.
-- **Costo:** No mira un Control-M de verdad, y con MODELO=real sin Gemini una revisión con alertas responde 503 aunque las reglas sí funcionaron.
+- **Costo:** No mira un Control-M de verdad, y con MODELO=real sin Gemini una revisión con alertas responde 503 aunque las reglas sí funcionaron. Tampoco ordena las alertas cuando hay varias (LIM-05).
 
 ## D-09 Dos contenedores: API e interfaz
 

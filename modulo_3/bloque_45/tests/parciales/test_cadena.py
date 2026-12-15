@@ -53,3 +53,34 @@ def test_sin_procedimiento_no_se_registra_como_alucinacion(caplog):
         texto, fuentes = ejecutar("¿Cómo configuro una impresora en Windows?")
     assert texto.startswith("No tengo ese procedimiento") and fuentes == []
     assert "sin respaldo" not in caplog.text
+
+
+# ---- Bloque 45: hallazgo T-08 de la prueba de transferencia ----
+import pytest  # noqa: E402
+
+from servicio.cadena import AVISO, CIERRE  # noqa: E402
+
+
+@pytest.mark.parametrize("pregunta", [
+    "¿Cómo dejo en hold un job que está esperando y después lo libero?",    # PROC-01, sin línea de escalamiento
+    "Un agente quedó sin espacio en disco, ¿qué reviso?",                    # PROC-05, sin línea de escalamiento
+    "Se cayeron los microservicios del Control-M/Server, ¿qué hago?",        # PROC-10, ya trae su escalamiento
+])
+def test_toda_respuesta_con_pasos_termina_con_cuando_escalar(pregunta):
+    texto, fuentes = ejecutar(pregunta)
+    assert fuentes
+    assert "escal" in texto.strip().splitlines()[-1].lower()
+    assert texto.count(CIERRE) <= 1
+
+
+def test_el_cierre_no_se_agrega_si_no_hay_procedimiento():
+    texto, fuentes = ejecutar("¿Cómo configuro una impresora en Windows?")
+    assert fuentes == [] and CIERRE not in texto
+
+
+# ---- Bloque 45: hallazgo T-13 de la prueba de transferencia ----
+def test_borrar_sysout_lleva_el_aviso_antes():
+    texto, fuentes = ejecutar("Un agente quedó sin espacio en disco, ¿qué reviso?")
+    lineas = texto.splitlines()
+    borrar = next(i for i, l in enumerate(lineas) if "requiere aprobación" in l)
+    assert AVISO in lineas[:borrar]

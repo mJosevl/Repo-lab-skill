@@ -30,7 +30,7 @@ La persona necesita un computador con Git y Python 3.13 (Docker es opcional) y u
 |---|---|---|
 | 1 | Poner el servicio en marcha, con Docker o sin él | /salud responde "estado": "ok" |
 | 2 | Preguntar qué hacer si se cayeron los microservicios | La respuesta trae pasos numerados y una fuente PROC-10 |
-| 3 | Ver un procedimiento completo a su elección | Obtiene un 200 con el texto del procedimiento |
+| 3 | Ver un procedimiento a su elección y leer su texto | Obtiene un 200 con su título y su archivo, y abre ese archivo |
 | 4 | Hacer la revisión diaria de un ambiente con una falla | Ve qué punto quedó en ALERTA y qué hacer |
 | 5 | Provocar un error y hacer dos preguntas propias | Sabe si lo que recibió es un error suyo, algo esperado o una limitación |
 

@@ -20,8 +20,8 @@ def test_una_decision_sin_costo_no_pasa():
 
 def test_las_limitaciones_se_leen_de_la_tabla():
     filas = v.leer_limitaciones()
-    assert filas["LIM-01"]["riesgo"] == "R-09"
-    assert filas["LIM-01"]["origen"] == "matriz_pruebas:MP-14"
+    assert filas["LIM-01"]["riesgo"] == "R-09" and filas["LIM-05"]["riesgo"] == "R-10"
+    assert filas["LIM-01"]["origen"] == "matriz_pruebas:MP-14, transferencia:T-06, transferencia:T-11"
 
 
 def test_toda_limitacion_declarada_esta_registrada():
@@ -48,7 +48,7 @@ def test_el_riesgo_debe_listar_los_origenes_de_la_limitacion(monkeypatch):
 
 
 def test_una_observacion_de_producto_sin_fila_se_nombra(monkeypatch):
-    obs = {"id": "T-01", "pasada": 1, "causa": "producto", "ref": "LIM-09"}
+    obs = {"id": "T-01", "pasada": 1, "causa": "producto", "ref": "LIM-09", "estado": "declarada"}
     monkeypatch.setattr(v.transferencia, "OBSERVACIONES", [obs])
     ok, evidencia = v.transferencia_registrada(v.leer_limitaciones())
     assert not ok and "LIM-09 no existe" in evidencia

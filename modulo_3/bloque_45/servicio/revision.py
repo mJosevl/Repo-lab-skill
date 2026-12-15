@@ -2,7 +2,7 @@
 
 Evalúa cinco puntos de control con reglas fijas, marca cada uno OK o ALERTA,
 pide a la cadena el procedimiento de cada alerta (con su fuente) y guarda el
-informe con fecha en servicio/informes/revision_AAAA-MM-DD.json.
+informe en servicio/informes/revision_AAAA-MM-DD_HHMMSS_<estado>.json.
 
 Los estados son JSON simulados de servicio/estados/: hosts y agentes
 inventados, sin datos de clientes. nexo_desk no se conecta a un Control-M
@@ -138,9 +138,10 @@ def revisar(nombre, responder, hoy=None):
         "resumen": {"ok": len(puntos) - alertas, "alerta": alertas},
         "puntos": puntos,
     }
-    archivo = f"revision_{informe['fecha']}.json"
+    # Fecha, hora y ambiente: dos revisiones del mismo día no se pisan (T-12).
+    archivo = f"revision_{informe['fecha']}_{ahora.strftime('%H%M%S')}_{nombre}.json"
     CARPETA_INFORMES.mkdir(exist_ok=True)
     (CARPETA_INFORMES / archivo).write_text(
         json.dumps(informe, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    return {**informe, "informe": f"informes/{archivo}"}
+    return {**informe, "informe": f"servicio/informes/{archivo}"}   # ruta desde la carpeta del proyecto (T-07)

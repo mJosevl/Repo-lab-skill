@@ -86,7 +86,7 @@ class InformeRevision(BaseModel):
     estado: str = Field(description="Estado simulado revisado.")
     resumen: ResumenRevision
     puntos: list[PuntoControl]
-    informe: str = Field(description="Archivo donde quedó guardado: informes/revision_AAAA-MM-DD.json.")
+    informe: str = Field(description="Archivo donde quedó guardado: servicio/informes/revision_AAAA-MM-DD_HHMMSS_<estado>.json.")
 
 
 class EstadoSimulado(BaseModel):

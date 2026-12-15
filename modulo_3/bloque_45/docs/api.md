@@ -218,6 +218,8 @@ Ver un procedimiento del corpus.
 
 Devuelve el título y el archivo del procedimiento indicado.
 
+El texto completo está en servicio/corpus/, en el archivo que indica el campo archivo.
+
 **Parametro de ruta**
 
 | Nombre | Regla | Descripcion |
@@ -346,7 +348,7 @@ Estados simulados del ambiente que se pueden revisar (sin datos de clientes).
 | `estado_ok` | Ambiente sano: todos los puntos de control en orden. |
 | `estado_server_abajo` | Falla sembrada: shctm no muestra procesos; el Control-M/Server está abajo y con él el Configuration Agent. |
 
-Cualquier otro nombre con formato `estado_...` da 404.
+Cualquier otro nombre con formato `estado_...` (solo minúsculas y guion bajo) da 404; con mayúsculas o espacios da 422.
 
 **Ejemplos**
 
@@ -398,7 +400,8 @@ Respuesta: estado **200**.
 Revisión diaria del ambiente.
 
 Revisa un estado simulado: cada punto OK o ALERTA, el procedimiento de cada
-alerta con su fuente, y el informe guardado como informes/revision_AAAA-MM-DD.json.
+alerta con su fuente, y el informe guardado como
+servicio/informes/revision_AAAA-MM-DD_HHMMSS_<estado>.json (dos revisiones no se pisan).
 
 Las reglas no usan el modelo; el procedimiento de cada alerta sí. Por eso, si se
 pidió Gemini y no está disponible, responde 503 solo cuando hay alguna ALERTA.
@@ -429,7 +432,7 @@ pidió Gemini y no está disponible, responde 503 solo cuando hay alguna ALERTA.
 | `estado_ok` | Ambiente sano: todos los puntos de control en orden. |
 | `estado_server_abajo` | Falla sembrada: shctm no muestra procesos; el Control-M/Server está abajo y con él el Configuration Agent. |
 
-Cualquier otro nombre con formato `estado_...` da 404.
+Cualquier otro nombre con formato `estado_...` (solo minúsculas y guion bajo) da 404; con mayúsculas o espacios da 422.
 
 **Campos de la respuesta**
 
@@ -439,7 +442,7 @@ Cualquier otro nombre con formato `estado_...` da 404.
 | resumen | Cuantos puntos de control quedaron OK y cuantos en ALERTA. |
 | puntos | Un elemento por punto de control: punto, resultado (OK o ALERTA) y detalle. |
 | procedimiento | Solo en ALERTA: los pasos para el operador y las fuentes que los respaldan. |
-| informe | Archivo donde quedo guardada la revision, dentro del contenedor. |
+| informe | Archivo donde quedo guardada la revision, desde la carpeta del proyecto: sin Docker, en servicio/informes; con Docker, en el volumen informes. |
 
 **Ejemplos**
 
@@ -490,7 +493,7 @@ Respuesta: estado **200**.
       "detalle": "agentes no disponibles: agente-demo-02",
       "procedimiento": {
         "pregunta": "Un agente aparece desconectado, ¿qué reviso?",
-        "pasos": "1. Si un agente aparece como Unavailable, primero se verifica la conectividad entre el servidor de Control-M y el host del agente.\n2. Luego se revisa en el host si los procesos del agente están arriba. Si no lo están, se inician con el usuario dueño de la instalación.\n3. Reiniciar un agente es una acción de impacto alto: los jobs que estaban corriendo en ese host pueden quedar en estado desconocido. Requiere aprobación del responsable del ambiente.\n4. Después del reinicio se confirma que el agente vuelve a Available y que los jobs pendientes retoman su ejecución.",
+        "pasos": "1. Si un agente aparece como Unavailable, primero se verifica la conectividad entre el servidor de Control-M y el host del agente.\n2. Luego se revisa en el host si los procesos del agente están arriba. Si no lo están, se inician con el usuario dueño de la instalación.\n⚠️ Avisa a tu supervisor antes de seguir.\n3. Reiniciar un agente es una acción de impacto alto: los jobs que estaban corriendo en ese host pueden quedar en estado desconocido. Requiere aprobación del responsable del ambiente.\n4. Después del reinicio se confirma que el agente vuelve a Available y que los jobs pendientes retoman su ejecución.\nSi con estos pasos no se resuelve, o lo que ves no coincide con lo descrito, detente y escala el caso con tu supervisor.",
         "fuentes": [
           "PROC-02_reinicio_de_agente.md#0",
           "PROC-02_reinicio_de_agente.md#1",
@@ -504,7 +507,7 @@ Respuesta: estado **200**.
       "detalle": "todos los filesystems bajo 85% de uso"
     }
   ],
-  "informe": "informes/revision_AAAA-MM-DD.json"
+  "informe": "servicio/informes/revision_AAAA-MM-DD_HHMMSS_<estado>.json"
 }
 ```
 
@@ -639,7 +642,7 @@ Respuesta: estado **200**.
       "detalle": "todos los filesystems bajo 85% de uso"
     }
   ],
-  "informe": "informes/revision_AAAA-MM-DD.json"
+  "informe": "servicio/informes/revision_AAAA-MM-DD_HHMMSS_<estado>.json"
 }
 ```
 

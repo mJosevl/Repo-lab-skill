@@ -70,8 +70,8 @@ def preguntas_coherentes():
 def arreglos_aplicados():
     malos, vistos = [], 0
     for o in t.OBSERVACIONES:
-        if o["causa"] == "producto":
-            continue
+        if o["causa"] == "producto" and o["estado"] == "declarada":
+            continue                     # no se arregló: se declara como limitación
         archivo, clave = o.get("verificacion", (None, None))
         if not archivo:
             malos.append(f"{o['id']}: sin verificacion")
@@ -88,17 +88,19 @@ def arreglos_aplicados():
 
 
 def productos_declarados():
+    """Lo del producto se corrige con una prueba que lo fija, o se declara como limitación."""
     malos = []
     for o in t.OBSERVACIONES:
         if o["causa"] != "producto":
             continue
-        if not re.fullmatch(r"LIM-\d{2}", o.get("ref", "")):
-            malos.append(f"{o['id']}: sin limitacion LIM-xx")
-        if o["estado"] != "declarada":
-            malos.append(f"{o['id']}: debe quedar declarada")
+        if o["estado"] == "declarada":
+            if not re.fullmatch(r"LIM-\d{2}", o.get("ref", "")):
+                malos.append(f"{o['id']}: sin limitacion LIM-xx")
+        elif not str(o.get("verificacion", ("",))[0]).startswith("tests/"):
+            malos.append(f"{o['id']}: corregido sin una prueba en tests/")
     if malos:
         return False, "; ".join(malos)
-    return True, "lo que es del producto se declara como limitacion"
+    return True, "lo del producto quedo corregido con prueba o declarado como limitacion"
 
 
 def registro_vigente():

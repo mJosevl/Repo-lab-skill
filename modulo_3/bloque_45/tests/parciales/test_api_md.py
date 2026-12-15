@@ -34,7 +34,7 @@ def test_fecha_hora_e_informe_se_normalizan():
               "puntos": [{"fecha": "otra"}], "estado": "estado_ok"}
     assert g.normalizar(cuerpo) == {
         "fecha": "AAAA-MM-DD", "hora": "HH:MM:SS",
-        "informe": "informes/revision_AAAA-MM-DD.json",
+        "informe": "servicio/informes/revision_AAAA-MM-DD_HHMMSS_<estado>.json",
         "puntos": [{"fecha": "AAAA-MM-DD"}], "estado": "estado_ok",
     }
 

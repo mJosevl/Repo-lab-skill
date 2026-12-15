@@ -24,6 +24,10 @@ logger = logging.getLogger("servicio")
 NO_TENGO = "No tengo ese procedimiento"
 SIN_CONTEXTO = f"{NO_TENGO} en mis documentos. Escala el caso con tu supervisor."
 AVISO = "⚠️ Avisa a tu supervisor antes de seguir."
+# D-03: toda respuesta con pasos termina con cuándo escalar. 9 de los 12
+# procedimientos no lo traen (hallazgo T-08 de la prueba de transferencia),
+# así que lo agrega la cadena: es texto fijo, no del modelo.
+CIERRE = "Si con estos pasos no se resuelve, o lo que ves no coincide con lo descrito, detente y escala el caso con tu supervisor."
 INSTRUCCION = (
     "Responde solo con el contexto, en pasos numerados para un operador junior. "
     f"Si no alcanza, responde: {NO_TENGO}."
@@ -32,7 +36,8 @@ INSTRUCCION = (
 MINIMO_PUNTAJE = 4.0       # bajo esto, la pregunta no calza con ningún procedimiento
 MINIMO_PALABRAS = 2        # y deben coincidir al menos 2 palabras distintas
 MAX_PASOS = 8
-RIESGO = ("shut_", "start_", "ctmsuspend", "kill", "set to ok", "-update")
+# "requiere aprobación": el corpus marca así las acciones de impacto, como borrar sysout (T-13).
+RIESGO = ("shut_", "start_", "ctmsuspend", "kill", "set to ok", "-update", "requiere aprobación")
 VACIAS = {"como", "que", "para", "con", "del", "los", "las", "una", "uno", "por", "hago",
           "esta", "este", "desde", "cual", "puedo", "tengo", "si", "el", "la", "de", "en", "es",
           "un", "se", "lo", "mi", "me", "al", "y", "o", "a", "su", "sus", "le", "no", "ya", "hay",
@@ -175,6 +180,8 @@ def empaquetar(texto, fragmentos):
     for fragmento in fragmentos:
         if fragmento["fuente"] not in fuentes:
             fuentes.append(fragmento["fuente"])
+    if fuentes and "escal" not in texto.strip().splitlines()[-1].lower():
+        texto = f"{texto.rstrip()}\n{CIERRE}"
     return texto, fuentes
 
 

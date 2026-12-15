@@ -91,7 +91,10 @@ def ver_procedimiento(
              examples=["PROC-10"]),
     ],
 ):
-    """Devuelve el título y el archivo del procedimiento indicado."""
+    """Devuelve el título y el archivo del procedimiento indicado.
+
+    El texto completo está en servicio/corpus/, en el archivo que indica el campo archivo.
+    """
     datos = logica.procedimiento(proc_id)
     if datos is None:
         raise HTTPException(404, f"No existe el procedimiento {proc_id}.")
@@ -119,7 +122,8 @@ def listar_estados():
 )
 def revisar(solicitud: SolicitudRevision):
     """Revisa un estado simulado: cada punto OK o ALERTA, el procedimiento de cada
-    alerta con su fuente, y el informe guardado como informes/revision_AAAA-MM-DD.json.
+    alerta con su fuente, y el informe guardado como
+    servicio/informes/revision_AAAA-MM-DD_HHMMSS_<estado>.json (dos revisiones no se pisan).
 
     Las reglas no usan el modelo; el procedimiento de cada alerta sí. Por eso, si se
     pidió Gemini y no está disponible, responde 503 solo cuando hay alguna ALERTA.

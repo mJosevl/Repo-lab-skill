@@ -71,3 +71,15 @@ def test_la_huella_cambia_si_cambia_una_observacion(monkeypatch):
     antes = reg.huella()
     monkeypatch.setattr(t, "OBSERVACIONES", [dict(OBS[0], que_paso="otra cosa")])
     assert reg.huella() != antes
+
+
+def test_un_defecto_corregido_necesita_una_prueba_en_tests(monkeypatch):
+    corregido = {"id": "T-03", "pasada": 1, "momento": "x", "que_paso": "x", "pregunto": False,
+                 "causa": "producto", "arreglo": "x", "estado": "resuelta",
+                 "verificacion": ("README.md", "nexo_desk")}
+    con_datos(monkeypatch, obs=[corregido])
+    ok, evidencia = v.productos_declarados()
+    assert not ok and "sin una prueba en tests/" in evidencia
+    con_datos(monkeypatch, obs=[dict(corregido, verificacion=(
+        "tests/parciales/test_cadena.py", "def test_toda_respuesta_con_pasos_termina_con_cuando_escalar"))])
+    assert v.productos_declarados()[0] and v.arreglos_aplicados()[0]
