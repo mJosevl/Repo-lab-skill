@@ -1,0 +1,46 @@
+{
+  "descripcion": "Falla sembrada: ctmdbcheck avisa que la base de datos está sobre la mitad.",
+  "server": {
+    "nombre": "srv-ctm-demo",
+    "procesos": [
+      "CO",
+      "CD",
+      "TR",
+      "NS",
+      "SL",
+      "LG",
+      "WD",
+      "CA"
+    ]
+  },
+  "configuration_agent": "up",
+  "base_datos": "WARNING: Database is more than half full",
+  "agentes": [
+    {
+      "nombre": "agente-demo-01",
+      "estado": "Available"
+    },
+    {
+      "nombre": "agente-demo-02",
+      "estado": "Available"
+    },
+    {
+      "nombre": "agente-demo-03",
+      "estado": "Available"
+    }
+  ],
+  "discos": [
+    {
+      "montaje": "/ctm",
+      "uso": 62
+    },
+    {
+      "montaje": "/ctm/sysout",
+      "uso": 71
+    },
+    {
+      "montaje": "/tmp",
+      "uso": 18
+    }
+  ]
+}
