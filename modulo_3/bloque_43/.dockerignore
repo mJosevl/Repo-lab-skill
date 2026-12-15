@@ -1,0 +1,15 @@
+.git
+.venv
+venv
+.venv-viejo
+__pycache__
+*.pyc
+.env
+tests
+docs
+.pytest_cache
+servicio/vectorstore
+servicio/vectorstore_simulado
+servicio/logs
+interfaz
+servicio/informes

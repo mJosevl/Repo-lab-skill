@@ -1,0 +1,10 @@
+.env
+.venv
+venv
+__pycache__/
+*.pyc
+.pytest_cache/
+servicio/vectorstore/
+servicio/vectorstore_simulado/
+servicio/logs/
+servicio/informes/
