@@ -1,0 +1,37 @@
+{
+  "descripcion": "Falla sembrada: shctm no muestra procesos; el Control-M/Server está abajo y con él el Configuration Agent.",
+  "server": {
+    "nombre": "srv-ctm-demo",
+    "procesos": []
+  },
+  "configuration_agent": "down",
+  "base_datos": "Database is OK",
+  "agentes": [
+    {
+      "nombre": "agente-demo-01",
+      "estado": "Available"
+    },
+    {
+      "nombre": "agente-demo-02",
+      "estado": "Available"
+    },
+    {
+      "nombre": "agente-demo-03",
+      "estado": "Available"
+    }
+  ],
+  "discos": [
+    {
+      "montaje": "/ctm",
+      "uso": 62
+    },
+    {
+      "montaje": "/ctm/sysout",
+      "uso": 71
+    },
+    {
+      "montaje": "/tmp",
+      "uso": 18
+    }
+  ]
+}
