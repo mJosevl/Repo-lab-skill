@@ -53,7 +53,9 @@ def estado_del_codigo():
     prefijo = git("rev-parse", "--show-prefix")          # p. ej. modulo_3/bloque_41/
     cambios = []
     for linea in git("status", "--porcelain", "--untracked-files=all", "--", ".").splitlines():
-        ruta = linea[3:].strip('"').split(" -> ")[-1]
+        # split y no linea[3:]: git() quita los espacios del inicio de la salida, y en
+        # " M ruta" la primera línea perdía la primera letra ("odulo_3/...").
+        ruta = linea.split(None, 1)[1].strip('"').split(" -> ")[-1]
         ruta = ruta[len(prefijo):] if ruta.startswith(prefijo) else ruta
         if not ruta.startswith("docs/"):
             cambios.append(ruta)
