@@ -5,8 +5,8 @@ Zona generada por `python registrar_ejecucion.py`. No se edita a mano.
 
 | Dato | Valor |
 |---|---|
-| Fecha | 2026-12-17 14:44 |
-| Commit del código | 2b2a355 (sin cambios) |
+| Fecha | 2026-12-17 14:53 |
+| Commit del código | e025024 (sin cambios) |
 | Entorno | desarrollo |
 | Clave de Gemini en la API | sin clave |
 | Camino de los escenarios | interfaz (puerto 8080) -> API (8000) |
