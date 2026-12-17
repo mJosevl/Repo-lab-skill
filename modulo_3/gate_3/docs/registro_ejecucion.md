@@ -5,13 +5,11 @@ Zona generada por `python registrar_ejecucion.py`. No se edita a mano.
 
 | Dato | Valor |
 |---|---|
-| Fecha | 2026-12-17 14:26 |
-| Commit del código | 528f55a (con cambios sin confirmar) |
+| Fecha | 2026-12-17 14:44 |
+| Commit del código | 2b2a355 (sin cambios) |
 | Entorno | desarrollo |
 | Clave de Gemini en la API | sin clave |
 | Camino de los escenarios | interfaz (puerto 8080) -> API (8000) |
-
-Cambios sin confirmar: odulo_3/gate_3/docs/gate3.md
 
 ## Componentes
 
