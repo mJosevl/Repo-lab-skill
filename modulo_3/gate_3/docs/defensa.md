@@ -1,4 +1,4 @@
-# Guion de la defensa técnica: nexo_desk
+﻿# Guion de la defensa técnica: nexo_desk
 
 Duración: 8 minutos, más las preguntas. Se habla a 130 palabras por minuto; la demo se hace, no se lee. Antes de cada ensayo: `python ensayo_demo.py --respaldo`, `python medir_guion.py` y `python verificar_gate3.py --con-docker --escribir`.
 
@@ -16,7 +16,7 @@ La matriz tiene 13 riesgos. Dos siguen en nivel alto aunque tienen mitigación, 
 
 ## 4. Demo (2 min)
 
-Se ejecuta con `python ensayo_demo.py`; si algo falla en vivo, se muestra `docs/demo_respaldo.md` y se sigue.
+Se ejecuta con `python ensayo_demo.py`; si algo falla en vivo, se muestra `docs/demo_respaldo.md` y se sigue. Video de la demo: https://youtu.be/w9mTsbz2AA8
 
 - PASO-1 Servicio vivo
 - PASO-2 Una respuesta con su fuente
