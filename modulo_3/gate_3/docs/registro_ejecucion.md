@@ -5,8 +5,8 @@ Zona generada por `python registrar_ejecucion.py`. No se edita a mano.
 
 | Dato | Valor |
 |---|---|
-| Fecha | 2026-12-17 13:57 |
-| Commit del código | ada8401 (con cambios sin confirmar) |
+| Fecha | 2026-12-17 14:11 |
+| Commit del código | b5d52d7 (con cambios sin confirmar) |
 | Entorno | desarrollo |
 | Clave de Gemini en la API | sin clave |
 | Camino de los escenarios | interfaz (puerto 8080) -> API (8000) |
@@ -56,12 +56,12 @@ Ajustes que llevaron a este estado: `docs/bitacora_ajustes.md`. Respaldos y su c
 
 ## Qué se observó
 
-[COMPLETAR] Qué viste que las cifras no dicen: qué fue frágil, lento o sorprendente.
+La primera consulta después de arrancar el servicio es la lenta: en Windows tardó 2,6 segundos, porque carga los doce procedimientos y arma el índice de palabras; las siguientes responden en milisegundos. Eso hizo fallar el tope de 2 segundos del PASO-2 de la demo, así que el ensayo ahora calienta el servicio con una consulta que no es de la demo, igual que en la defensa, donde el servicio ya está arriba. La composición queda sana cuando la API responde /salud, y la interfaz espera ese healthcheck antes de arrancar.
 
 ## Qué no se probó
 
-[COMPLETAR] Qué no demuestra esta ejecución. Nombra las piezas simuladas o de respaldo.
+El modelo real de Gemini: toda la ejecución corrió con ModeloSimulado, sin red ni clave, y con el modelo real la comprobación de fundamentación todavía no se aplica. Ningún Control-M real: la revisión diaria trabaja sobre seis estados simulados. La prueba de transferencia la hicieron agentes de IA sin contexto, no una persona. Tampoco se midió el servicio con varios operadores consultando a la vez.
 
 ## Siguiente paso
 
-[COMPLETAR] La única acción concreta para la próxima iteración.
+Repetir la prueba de transferencia con una persona que no conozca nexo_desk, siguiendo docs/guia_transferencia.md, y cargar lo observado en transferencia.py.
