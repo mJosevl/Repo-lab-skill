@@ -1,22 +1,22 @@
 # Informe del Gate 3
 
-Fecha: 2026-12-15
-Modo: sin Docker
-Huella de la evidencia: 2ddd4a788e58
-Puntaje: 100.0 de 100 (umbral 60)
-Nota: 7.0 (escala 1 a 7; 60 puntos dan 4.0)
-Resultado: PROVISIONAL
+Fecha: 2026-12-17
+Modo: con Docker
+Huella de la evidencia: 69f6a13e6654
+Puntaje: 96.7 de 100 (umbral 60)
+Nota: 6.8 (escala 1 a 7; 60 puntos dan 4.0)
+Resultado: APRUEBA
 
 ## Criterios
 
 | ID | Criterio | Peso | Puntos | Evidencia |
 |----|----------|------|--------|-----------|
 | C1 | Problema, requerimientos y arquitectura | 10 | 10.0 | ficha 5/5, decisiones 7/7 |
-| C2 | Funcionamiento end-to-end | 25 | 25.0 | frio 5/5, demo 8/8 |
+| C2 | Funcionamiento end-to-end | 25 | 25.0 | frio 5/5, demo 8/8, stack 7/7, ejecucion 5/5 |
 | C3 | Integracion IA, orquestacion y RAG | 15 | 15.0 | mitigaciones 21/21, ia 80/80 |
 | C4 | Backend FastAPI y Docker | 15 | 15.0 | servicio 15/15, api_md 1/1, dockerfile 7/7, compose 7/7 |
 | C5 | QA, pruebas y evaluacion de calidad | 10 | 10.0 | pytest 244/244, matriz 6/6, parciales 5/5 |
-| C6 | Seguridad, riesgos y trazabilidad | 10 | 10.0 | riesgos 6/6, secretos 5/5 |
+| C6 | Seguridad, riesgos y trazabilidad | 10 | 6.7 | riesgos 6/6, secretos 5/5, registro 0/1 |
 | C7 | Documentacion tecnica | 5 | 5.0 | readme 8/8, transferencia 6/6 |
 | C8 | Demo y defensa tecnica | 10 | 10.0 | guion 9/9, demo 8/8, respaldo 8/8 |
 
