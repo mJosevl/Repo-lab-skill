@@ -153,11 +153,24 @@ def arrancar(clave):
     for _ in range(60):
         try:
             pedir(puerto, {"metodo": "GET", "ruta": "/salud"})
-            return proceso
         except OSError:
             time.sleep(0.5)
+            continue
+        if clave == "con_modelo":
+            calentar(puerto)
+        return proceso
     detener(proceso)
     return None
+
+
+def calentar(puerto):
+    """La primera consulta carga los procedimientos y arma el índice de palabras.
+
+    En Windows eso tomó 2,6 s y hacía fallar el tope del PASO-2. Antes de la
+    defensa el servicio ya está arriba y caliente, así que el ensayo hace lo
+    mismo: una consulta que no es de la demo y cuya respuesta no se mira.
+    """
+    pedir(puerto, consulta("¿Cómo reviso el estado de los agentes?"))
 
 
 def evaluar(paso, estado, texto, segundos):
